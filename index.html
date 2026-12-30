@@ -145,7 +145,8 @@
 
         .media-frame {
             width: 100%;
-            aspect-ratio: 4 / 3;
+            aspect-ratio: 16 / 10;
+            min-height: clamp(320px, 56vh, 720px);
             background: #18181b;
             border-bottom: 3px solid var(--ink);
             position: relative;
@@ -252,7 +253,7 @@
 </head>
 <body class="px-4 py-5 md:px-8">
     <!-- 상단 헤더 -->
-    <header class="w-full max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3 mb-4">
+    <header class="w-full max-w-none mx-auto flex flex-wrap items-center justify-between gap-3 mb-4">
         <button id="brandHomeBtn" type="button" class="brutal-btn bg-white px-4 py-2 text-sm sm:text-base flex items-center gap-2">
             <i class="fa-solid fa-trophy text-orange-500"></i>
             <span>2026 OKTY 월드컵</span>
@@ -264,7 +265,7 @@
         </div>
     </header>
 
-    <main class="w-full max-w-5xl mx-auto flex-1 flex flex-col">
+    <main class="w-full max-w-none mx-auto flex-1 flex flex-col">
         <!-- 1. 홈 화면 (메인 배너 정중앙 배치) -->
         <section id="homeView" class="flex-1 flex items-center justify-center py-4">
             <div class="home-banner-wrap space-y-3">
@@ -306,7 +307,7 @@
         </section>
 
         <!-- 2. 매치 화면 -->
-        <section id="matchView" class="hidden space-y-5">
+        <section id="matchView" class="hidden flex-1 flex flex-col gap-4 w-full">
             <div id="matchHeaderBox" class="brutal-box p-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <div class="flex items-center gap-2">
@@ -327,7 +328,7 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 items-stretch flex-1">
                 <article id="cardLeft" class="match-card flex flex-col">
                     <div id="mediaLeft" class="media-frame"></div>
                     <div class="p-4 flex-1 flex flex-col justify-between gap-3">
@@ -476,19 +477,14 @@
             };
 
             const DEFAULT_CANDIDATES = [
-                { id: 'c1', name: '치즈', desc: '포동포동한 매력의 노랑이', url: 'https://placehold.co/800x600/fed7aa/111111?text=Cheese+Cat', url8: '' },
-                { id: 'c2', name: '삼색', desc: '도도함과 애교의 공존', url: 'https://placehold.co/800x600/fde68a/111111?text=Calico+Cat', url8: '' },
-                { id: 'c3', name: '검은', desc: '시크한 밤의 수호자', url: 'https://placehold.co/800x600/cbd5e1/111111?text=Black+Cat', url8: '' },
-                { id: 'c4', name: '양이', desc: '정장 차림 신사냥이', url: 'https://placehold.co/800x600/e2e8f0/111111?text=Tuxedo+Cat', url8: '' },
-                { id: 'c5', name: '치양이', desc: '포동포동한 매력의 노랑이', url: 'https://placehold.co/800x600/fed7aa/111111?text=Cheese+Cat', url8: '' },
-                { id: 'c6', name: '삼이', desc: '도도함과 애교의 공존', url: 'https://placehold.co/800x600/fde68a/111111?text=Calico+Cat', url8: '' },
-                { id: 'c7', name: '검양이', desc: '시크한 밤의 수호자', url: 'https://placehold.co/800x600/cbd5e1/111111?text=Black+Cat', url8: '' },
-                { id: 'c8', name: '턱시양이', desc: '정장 차림 신사냥이', url: 'https://placehold.co/800x600/e2e8f0/111111?text=Tuxedo+Cat', url8: '' },
-                { id: 'c9', name: '치즈 고양이', desc: '포동포동한 매력의 노랑이', url: 'https://placehold.co/800x600/fed7aa/111111?text=Cheese+Cat', url8: '' },
-                { id: 'c10', name: '삼색이', desc: '도도함과 애교의 공존', url: 'https://placehold.co/800x600/fde68a/111111?text=Calico+Cat', url8: '' },
-                { id: 'c11', name: '검은 고양이', desc: '시크한 밤의 수호자', url: 'https://placehold.co/800x600/cbd5e1/111111?text=Black+Cat', url8: '' },
-                { id: 'c12', name: '턱시도 고양이', desc: '정장 차림 신사냥이', url: 'https://youtu.be/vUMfLD6UO20?si=6ePZeORV6Mfxi2Ij&t=40636', url8: '' },
-            
+                { id: 'c1', name: '치즈 고양이', desc: '포동포동한 매력의 노랑이', url: 'https://placehold.co/800x600/fed7aa/111111?text=Cheese+Cat', url8: '' },
+                { id: 'c2', name: '삼색이', desc: '도도함과 애교의 공존', url: 'https://placehold.co/800x600/fde68a/111111?text=Calico+Cat', url8: '' },
+                { id: 'c3', name: '검은 고양이', desc: '시크한 밤의 수호자', url: 'https://placehold.co/800x600/cbd5e1/111111?text=Black+Cat', url8: '' },
+                { id: 'c4', name: '턱시도 고양이', desc: '정장 차림 신사냥이', url: 'https://placehold.co/800x600/e2e8f0/111111?text=Tuxedo+Cat', url8: '' },
+                { id: 'c5', name: '고등어 태비', desc: '야생미 넘치는 줄무늬', url: 'https://placehold.co/800x600/bbf7d0/111111?text=Tabby+Cat', url8: '' },
+                { id: 'c6', name: '랙돌', desc: '안기면 사르르 녹는 솜뭉치', url: 'https://placehold.co/800x600/bae6fd/111111?text=Ragdoll', url8: '' },
+                { id: 'c7', name: '먼치킨', desc: '짧은 다리 총총걸음', url: 'https://placehold.co/800x600/fbcfe8/111111?text=Munchkin', url8: '' },
+                { id: 'c8', name: '스코티시 폴드', desc: '접힌 귀가 포인트', url: 'https://placehold.co/800x600/ddd6fe/111111?text=Scottish+Fold', url8: '' }
             ];
 
             const state = {
