@@ -96,6 +96,7 @@
             transform: none;
         }
 
+        /* 메인 배너: 0.8배 축소 감각 유지 + 폰트 겹침 방지를 위한 가변 높이 */
         .home-banner-wrap {
             width: 100%;
             max-width: 557px;
@@ -115,6 +116,7 @@
             gap: 1rem;
         }
 
+        /* 매치 카드 및 선택 시 순백색 하이라이트 */
         .match-card {
             background: var(--surface);
             border: 3px solid var(--ink);
@@ -192,6 +194,17 @@
             scroll-snap-type: none;
         }
 
+        /* 중앙 선택 라인 가이드 */
+        .slot-window::before {
+            content: '';
+            position: sticky;
+            top: 0;
+            display: block;
+            height: 0;
+            pointer-events: none;
+            z-index: 2;
+        }
+
         .slot-reel {
             display: flex;
             flex-direction: column;
@@ -219,6 +232,7 @@
             transform: scale(1.06);
         }
 
+        /* 상위 라운드 진출 시 시작 하이라이트 연출 */
         @keyframes roundAdvanceFlash {
             0% {
                 background-color: #fef08a;
@@ -235,29 +249,6 @@
         .round-advance-flash {
             animation: roundAdvanceFlash 0.9s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
-        #toastContainer {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 90;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            pointer-events: none;
-        }
-
-        .toast-msg {
-            background: #111111;
-            color: #ffffff;
-            border: 2px solid #ffffff;
-            border-radius: 10px;
-            padding: 10px 16px;
-            font-size: 0.875rem;
-            font-weight: 700;
-            box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
-        }
     </style>
 </head>
 <body class="px-4 py-5 md:px-8">
@@ -267,16 +258,10 @@
             <i class="fa-solid fa-trophy text-orange-500"></i>
             <span>2026 OKTY 월드컵</span>
         </button>
-        <div class="flex items-center gap-2">
-            <span id="candidateCountBadge" class="px-3 py-1.5 rounded-xl bg-white border-2 border-black text-xs sm:text-sm font-black">후보 0명</span>
-            <button id="openAdminBtn" type="button" class="brutal-btn bg-neutral-100 px-3.5 py-2 text-xs sm:text-sm">
-                <i class="fa-solid fa-sliders mr-1"></i>제작자
-            </button>
-        </div>
     </header>
 
     <main class="w-full max-w-none mx-auto flex-1 flex flex-col">
-        <!-- 1. 홈 화면 -->
+        <!-- 1. 홈 화면 (메인 배너 정중앙 배치) -->
         <section id="homeView" class="flex-1 flex items-center justify-center py-4">
             <div class="home-banner-wrap space-y-3">
                 <div class="flex justify-center">
@@ -297,7 +282,7 @@
                     <!-- 슬롯 식 n강 선택기 -->
                     <div class="slot-machine space-y-2.5 pt-1">
                         <div class="flex items-center justify-between gap-2 text-xs font-black text-neutral-700">
-                            <span class="text-neutral-600">드래그 · 스크롤 · 클릭</span>
+                            <span class="text-neutral-600">드래그 또는 스크롤</span>
                             <span id="slotHintText" class="text-orange-700">후보 수에 맞춰 자동 조정</span>
                         </div>
                         <div class="relative">
@@ -308,7 +293,7 @@
                         </div>
                         <div class="grid grid-cols-1 gap-2">
                             <button id="slotStartBtn" type="button" class="brutal-btn no-shadow-btn bg-orange-400 py-2.5 px-3 text-sm">
-                                <i class="fa-solid fa-play mr-1"></i><span id="slotStartLabel">100강 시작</span>
+                                <i class="fa-solid fa-play mr-1"></i><span id="slotStartLabel">8강 시작</span>
                             </button>
                         </div>
                     </div>
@@ -366,7 +351,7 @@
         </section>
 
         <!-- 3. 우승 화면 + 한줄평 -->
-        <section id="victoryView" class="hidden space-y-6 max-w-3xl mx-auto w-full">
+        <section id="victoryView" class="hidden space-y-6 max-w-3xl mx-auto">
             <div class="brutal-box p-6 text-center space-y-4">
                 <span class="inline-block px-4 py-1 rounded-full bg-yellow-300 border-2 border-black font-black text-sm">
                     <i class="fa-solid fa-crown mr-1.5"></i>최종 우승
@@ -380,6 +365,7 @@
                 </div>
             </div>
 
+            <!-- 월드컵 한줄평 섹션 -->
             <div class="brutal-box p-5 space-y-4">
                 <div class="flex items-center justify-between">
                     <h3 class="text-lg font-black"><i class="fa-regular fa-comment-dots mr-2"></i>월드컵 한줄평</h3>
@@ -397,7 +383,7 @@
         </section>
 
         <!-- 4. 랭킹 화면 -->
-        <section id="rankingView" class="hidden space-y-4 max-w-3xl mx-auto w-full">
+        <section id="rankingView" class="hidden space-y-4 max-w-3xl mx-auto">
             <div class="brutal-box p-5">
                 <div class="flex items-center justify-between gap-2 mb-4">
                     <h2 class="text-2xl font-black"><i class="fa-solid fa-ranking-star mr-2"></i>누적 랭킹</h2>
@@ -408,7 +394,7 @@
         </section>
 
         <!-- 5. 제작자 모드 화면 -->
-        <section id="adminView" class="hidden space-y-5 max-w-4xl mx-auto w-full">
+        <section id="adminView" class="hidden space-y-5 max-w-4xl mx-auto">
             <div class="brutal-box p-5 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h2 class="text-2xl font-black"><i class="fa-solid fa-sliders mr-2"></i>제작자 모드 · 후보 관리</h2>
@@ -422,7 +408,7 @@
                     <input type="hidden" id="editCandidateId">
                     <input id="candNameInput" type="text" required placeholder="후보 이름" class="px-3 py-2 rounded-lg border-2 border-black text-sm bg-white">
                     <input id="candUrlInput" type="url" required placeholder="기본 이미지/영상/유튜브 URL" class="px-3 py-2 rounded-lg border-2 border-black text-sm bg-white">
-                    <input id="candUrl8Input" type="url" placeholder="8강 전용 URL (선택)" class="px-3 py-2 rounded-lg border-2 border-black text-sm bg-white">
+                    <input id="candUrl8Input" type="url" placeholder="8강 전용 URL (선택 · 4강/결승 전용은 제거됨)" class="px-3 py-2 rounded-lg border-2 border-black text-sm bg-white">
                     <input id="candDescInput" type="text" placeholder="한줄 설명 (선택)" class="px-3 py-2 rounded-lg border-2 border-black text-sm bg-white">
                     <div class="sm:col-span-2 flex gap-2">
                         <button type="submit" id="saveCandidateBtn" class="brutal-btn bg-orange-400 px-4 py-2 text-sm">후보 저장</button>
@@ -435,7 +421,7 @@
         </section>
     </main>
 
-    <!-- 제작자 인증 모달 -->
+    <!-- 제작자 인증 모달 (비밀키 예시 문구 없음) -->
     <div id="adminAuthModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
         <div class="brutal-box p-6 w-full max-w-sm space-y-4">
             <h3 class="text-xl font-black">제작자 인증</h3>
@@ -473,7 +459,7 @@
             'use strict';
 
             const STORAGE_KEYS = {
-                candidates: 'okty_wc_candidates_v2',
+                candidates: 'okty_wc_candidates_v1',
                 stats: 'okty_wc_stats_v1',
                 reviews: 'okty_wc_reviews_v1',
                 cloud: 'okty_wc_cloud_v1'
@@ -485,42 +471,37 @@
                 roomId: 'okty-2026'
             };
 
-            const GAME_TITLES = [
-                '방탈출 시뮬레이터 2', 'FC 26 & PES 2021', '데들리 데이즈', '히 오 스', '쿼런틴 존',
-                '프로스트레인 2', 'Magic Forge Tycoon', '진삼국무쌍 오리진', '이세계 모험가 길드', '명일방주 엔드필드',
-                'Monsters are Coming! Rock & Road', '킨 앤 쿼리', 'Cairn', '윤회 보험사 R.I.P.', '폴리 타워 디펜스',
-                '드래곤 퀘스트 7 리이매진드', '리그 오브 레전드', '작혼', 'Feign', '비랙탈',
-                '마리오 테니스 피버', '용과 같이 3 외전 & 용과 같이 극3', '리애니멀', '뮤제닉스', '바이오하자드 레퀴엠',
-                '인사이더 트레이딩', '포켓몬 포코피아', '슬레이 더 스파이어 2', '연운', '삼국지 : 십삼주 보물 전투록',
-                '기간테스 엑스 마키나', '붉은 사막', 'MLB The Show 26', 'Life is Strange: Reunion', 'Hozy',
-                '랫코인', '무림 행낭객', '포켓몬 챔피언스', '리플레이스드', '몬길: STAR DIVE',
-                '뱀파이어 크롤러', '왕좌의 게임: 킹스로드', '디아블로 IV: 증오의 군주', '이환', '테라테크 리전',
-                '붕괴: 스타레일', '인생게임', '워드럼', 'MIXTAPE', '에브리씽 이즈 크랩',
-                '프래그마타', '디렉티브 8020', '문명 7', '룬 다이스', 'Librarian: Tidy Up the Arcane Library!',
-                '007 First Light', 'Loot Tycoon', '팀파이트 매니저 2', '인크리나이트', '성세천하 2: 여제의 탄생 2',
-                '프리스타일 풋볼 2', '이거 방송 아님', '데이브 더 다이버: 인 더 정글', '리듬천국 미라클 스타즈', '어쌔신 크리드:블랙 플래그 리싱크드',
-                '블라인드 삼국', '스플래툰 레이더스', '프로야구 스피리츠 2026', '아이언 네스트', '리스토리',
-                '세일링 에라', '캡틴 츠바사 2 월드 파이터즈', '레조넌스: 플래그 테일 레거시', '섀도우 던전', '더 블러드 오브 던워커',
-                'Wanderburg', '마블 울버린', '파이어 엠블렘 만자천홍', 'Warframe', '에이스 컴뱃 8',
-                '라멘 가게 시뮬레이터', '콜 오브 듀티 모던 워페어 4', '슈룸 앤 글룸', '하스스톤', '디아블로 서바이벌',
-                '젤다의 전설 시간의 오카리나', '팬텀 블레이드 제로', '예비군', 'GTA 6', 'Slotbound',
-                'InKonbini', '퓨키 가디스 샷 트릭', 'Forever Ago', '실버 팰리스', 'HARMA 망국의 에덴',
-                '패스 오브 엑자일 2', '애니모', '스코티시 폴드', '치즈 고양이', '삼색이'
+            const DEFAULT_CANDIDATES = [
+                { id: 'c1', name: '치즈 고양이', desc: '포동포동한 매력의 노랑이', url: 'https://placehold.co/800x600/fed7aa/111111?text=Cheese+Cat', url8: '' },
+                { id: 'c2', name: '삼색이', desc: '도도함과 애교의 공존', url: 'https://placehold.co/800x600/fde68a/111111?text=Calico+Cat', url8: '' },
+                { id: 'c3', name: '검은 고양이', desc: '시크한 밤의 수호자', url: 'https://placehold.co/800x600/cbd5e1/111111?text=Black+Cat', url8: '' },
+                { id: 'c4', name: '턱시도 고양이', desc: '정장 차림 신사냥이', url: 'https://placehold.co/800x600/e2e8f0/111111?text=Tuxedo+Cat', url8: '' },
+                { id: 'c5', name: '고등어 태비', desc: '야생미 넘치는 줄무늬', url: 'https://placehold.co/800x600/bbf7d0/111111?text=Tabby+Cat', url8: '' },
+                { id: 'c6', name: '랙돌', desc: '안기면 사르르 녹는 솜뭉치', url: 'https://placehold.co/800x600/bae6fd/111111?text=Ragdoll', url8: '' },
+                { id: 'c7', name: '먼치킨', desc: '짧은 다리 총총걸음', url: 'https://placehold.co/800x600/fbcfe8/111111?text=Munchkin', url8: '' },
+                { id: 'c8', name: '스코티시 폴드', desc: '접힌 귀가 포인트', url: 'https://placehold.co/800x600/ddd6fe/111111?text=Scottish+Fold', url8: '' },
+                ...Array.from({ length: 92 }, (_, idx) => {
+                    const num = idx + 9;
+                    const palettes = [
+                        ['fed7aa', '111111'],
+                        ['fde68a', '111111'],
+                        ['cbd5e1', '111111'],
+                        ['e2e8f0', '111111'],
+                        ['bbf7d0', '111111'],
+                        ['bae6fd', '111111'],
+                        ['fbcfe8', '111111'],
+                        ['ddd6fe', '111111']
+                    ];
+                    const [bg, fg] = palettes[idx % palettes.length];
+                    return {
+                        id: `c${num}`,
+                        name: `2026 하이라이트 후보 ${num}`,
+                        desc: `옥냥이 2026 게임 하이라이트 #${num}`,
+                        url: `https://placehold.co/800x600/${bg}/${fg}?text=Highlight+${num}`,
+                        url8: ''
+                    };
+                })
             ];
-
-            const DEFAULT_CANDIDATES = GAME_TITLES.map((name, idx) => {
-                const id = `c${idx + 1}`;
-                let url = `https://placehold.co/800x600/fed7aa/111111?text=${encodeURIComponent(name.slice(0, 18))}`;
-                if (idx === 2) url = 'https://youtu.be/SA-tZMDc4rY?si=n8Sr27Uga-Fb_QE_&t=10106';
-                if (idx === 7) url = 'https://www.youtube.com/live/0QajTRF-VIY?si=8xUXZ8PQt8L9rdM3&t=24372';
-                return {
-                    id,
-                    name,
-                    desc: '2026 OKTY 플레이 하이라이트',
-                    url,
-                    url8: ''
-                };
-            });
 
             const state = {
                 candidates: loadJson(STORAGE_KEYS.candidates, DEFAULT_CANDIDATES),
@@ -537,13 +518,14 @@
                 isTransitioning: false,
                 lastWinner: null,
                 pollTimer: null,
-                slotOptions: [2, 4, 8, 16, 32, 64, 100],
+                slotOptions: [2, 4, 8, 16, 32],
                 slotIndex: 2,
                 slotSpinning: false,
                 slotDragging: false,
                 slotDragStartY: 0,
                 slotDragStartScrollTop: 0,
                 slotScrollTimer: null,
+                slotLastCommittedSize: null,
                 pendingRoundSize: null,
                 activeRoundKey: null
             };
@@ -598,6 +580,7 @@
                 });
             }
 
+            // 8강 전용 URL만 반영 (4강/결승 전용 URL은 제거됨)
             function resolveCandidateUrl(candidate, roundSize) {
                 if (!candidate) return '';
                 if (roundSize === 8 && candidate.url8 && candidate.url8.trim()) {
@@ -608,6 +591,818 @@
 
             function extractYouTubeId(url) {
                 if (!url) return '';
-                const match = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{6,})/);
+                const match = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{6,})/);
                 return match ? match[1] : '';
             }
+
+            // 유튜브 URL의 시작 시간(t=, start=, 1m30s 등)을 초 단위로 변환
+            function extractYouTubeStartSeconds(url) {
+                if (!url) return 0;
+                const match = url.match(/[?&](?:t|start)=([0-9hms]+)/i);
+                if (!match) return 0;
+
+                const raw = match[1];
+                if (/^\d+$/.test(raw)) {
+                    return Math.max(0, parseInt(raw, 10));
+                }
+
+                let total = 0;
+                const h = raw.match(/(\d+)h/i);
+                const m = raw.match(/(\d+)m/i);
+                const s = raw.match(/(\d+)s/i);
+                if (h) total += parseInt(h[1], 10) * 3600;
+                if (m) total += parseInt(m[1], 10) * 60;
+                if (s) total += parseInt(s[1], 10);
+                return Math.max(0, total);
+            }
+
+            function renderMedia(container, url, label) {
+                if (!container) return;
+                const cleanUrl = (url || '').trim();
+                const ytId = extractYouTubeId(cleanUrl);
+                if (ytId) {
+                    const startSec = extractYouTubeStartSeconds(cleanUrl);
+                    const startParam = startSec > 0 ? `&start=${startSec}` : '';
+                    container.innerHTML = `<iframe src="https://www.youtube.com/embed/${escapeHtml(ytId)}?rel=0${startParam}" title="${escapeHtml(label)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+                    return;
+                }
+                if (/\.(mp4|webm|ogg)(\?|$)/i.test(cleanUrl)) {
+                    container.innerHTML = `<video src="${escapeHtml(cleanUrl)}" autoplay loop muted playsinline controls></video>`;
+                    return;
+                }
+                const fallback = `https://placehold.co/800x600/fef3c7/111111?text=${encodeURIComponent(label || 'Candidate')}`;
+                container.innerHTML = `<img src="${escapeHtml(cleanUrl || fallback)}" alt="${escapeHtml(label)}" onerror="this.onerror=null;this.src='${fallback}';">`;
+            }
+
+            // 스위스 스타일 셔플
+            function swissShuffle(list) {
+                const copy = list.slice();
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                copy.sort((a, b) => {
+                    const winsA = (state.stats[a.id] && state.stats[a.id].wins) || 0;
+                    const winsB = (state.stats[b.id] && state.stats[b.id].wins) || 0;
+                    return winsB - winsA + (Math.random() - 0.5) * 1.4;
+                });
+                return copy;
+            }
+
+            // 상위 라운드 진출 시 후보 순서를 무작위로 섞는 Fisher-Yates 셔플
+            function shuffleRoundAdvancers(list) {
+                const copy = list.slice();
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                return copy;
+            }
+
+            function startTournament(requestedSize) {
+                if (state.candidates.length < 2) {
+                    showToast('후보가 최소 2명 이상 필요합니다.');
+                    return;
+                }
+                clearTimeout(state.transitionTimer);
+                state.isTransitioning = false;
+                state.history = [];
+
+                const maxCount = state.candidates.length;
+                const targetSize = Math.max(2, Math.min(Number(requestedSize) || maxCount, maxCount));
+                const pool = swissShuffle(state.candidates).slice(0, targetSize);
+
+                state.roundSize = targetSize;
+                state.bracket = pool;
+                state.nextRound = [];
+                state.matchIndex = 0;
+                state.isByeMatch = false;
+
+                showView('matchView');
+                renderMatch();
+            }
+
+            // 주의사항 모달 제어 (시작 전 1회 노출)
+            function openNoticeModal(requestedSize) {
+                if (state.candidates.length < 2) {
+                    showToast('후보가 최소 2명 이상 필요합니다.');
+                    return;
+                }
+                const modal = document.getElementById('noticeModal');
+                state.pendingRoundSize = requestedSize;
+                if (modal) {
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                } else {
+                    startTournament(requestedSize);
+                }
+            }
+
+            function closeNoticeModal() {
+                const modal = document.getElementById('noticeModal');
+                if (modal) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }
+            }
+
+            function getRoundLabel(count) {
+                if (count <= 2) return '결승전';
+                if (count === 4) return '준결승 (4강)';
+                return `${count}강`;
+            }
+
+            // 상위 라운드 진입 시 시작 하이라이트 연출
+            function triggerRoundStartHighlight(roundKey) {
+                if (state.activeRoundKey === roundKey) return;
+                const isFirstRound = state.activeRoundKey === null;
+                state.activeRoundKey = roundKey;
+                if (isFirstRound) return;
+
+                const headerBox = document.getElementById('matchHeaderBox');
+                const badge = document.getElementById('roundStartBadge');
+                if (headerBox) {
+                    headerBox.classList.remove('round-advance-flash');
+                    void headerBox.offsetWidth;
+                    headerBox.classList.add('round-advance-flash');
+                    clearTimeout(headerBox._flashTimer);
+                    headerBox._flashTimer = setTimeout(() => {
+                        headerBox.classList.remove('round-advance-flash');
+                    }, 950);
+                }
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    clearTimeout(badge._badgeTimer);
+                    badge._badgeTimer = setTimeout(() => {
+                        badge.classList.add('hidden');
+                    }, 1800);
+                }
+            }
+
+            function renderMatch() {
+                const cardLeft = document.getElementById('cardLeft');
+                const cardRight = document.getElementById('cardRight');
+                cardLeft.classList.remove('selected-winner', 'loser-dimmed');
+                cardRight.classList.remove('selected-winner', 'loser-dimmed');
+
+                if (state.matchIndex * 2 >= state.bracket.length) {
+                    if (state.nextRound.length === 1) {
+                        const champ = state.nextRound[0];
+                        state.stats[champ.id] = state.stats[champ.id] || { wins: 0, championships: 0 };
+                        state.stats[champ.id].championships = (state.stats[champ.id].championships || 0) + 1;
+                        saveJson(STORAGE_KEYS.stats, state.stats);
+                        syncCloudRoom('push');
+                        state.isTransitioning = false;
+                        showVictoryScreen(champ);
+                        return;
+                    }
+                    state.bracket = shuffleRoundAdvancers(state.nextRound);
+                    state.roundSize = state.bracket.length;
+                    state.nextRound = [];
+                    state.matchIndex = 0;
+                }
+
+                const totalMatches = Math.ceil(state.bracket.length / 2);
+                const byeCount = state.bracket.length % 2;
+                const roundLabel = getRoundLabel(state.roundSize);
+                const byeText = byeCount ? ` · 부전승 ${byeCount}명` : '';
+                document.getElementById('roundTitle').textContent = roundLabel;
+                document.getElementById('matchProgressText').textContent = `${state.matchIndex + 1} / ${totalMatches} 경기${byeText}`;
+                triggerRoundStartHighlight(`${state.roundSize}-${state.bracket.length}`);
+
+                const left = state.bracket[state.matchIndex * 2];
+                const right = state.bracket[state.matchIndex * 2 + 1] || null;
+                if (!left) return;
+
+                document.getElementById('nameLeft').textContent = left.name;
+                document.getElementById('descLeft').textContent = left.desc || '';
+                renderMedia(document.getElementById('mediaLeft'), resolveCandidateUrl(left, state.roundSize), left.name);
+
+                const badgeRight = document.getElementById('badgeRight');
+                const pickRightBtn = document.getElementById('pickRightBtn');
+
+                if (right) {
+                    if (badgeRight) {
+                        badgeRight.textContent = '후보 2';
+                        badgeRight.className = 'inline-block text-xs font-black px-2 py-0.5 rounded bg-sky-200 border border-black mb-1';
+                    }
+                    document.getElementById('nameRight').textContent = right.name;
+                    document.getElementById('descRight').textContent = right.desc || '';
+                    renderMedia(document.getElementById('mediaRight'), resolveCandidateUrl(right, state.roundSize), right.name);
+                    if (pickRightBtn) {
+                        pickRightBtn.textContent = '이 후보 선택';
+                    }
+                } else {
+                    if (badgeRight) {
+                        badgeRight.textContent = '부전승';
+                        badgeRight.className = 'inline-block text-xs font-black px-2 py-0.5 rounded bg-emerald-200 border border-black mb-1';
+                    }
+                    document.getElementById('nameRight').textContent = '부전승 (자동 진출)';
+                    document.getElementById('descRight').textContent = '상대 후보가 없어 다음 라운드로 자동 진출합니다.';
+                    renderMedia(
+                        document.getElementById('mediaRight'),
+                        'https://placehold.co/800x600/d1fae5/111111?text=BYE',
+                        '부전승'
+                    );
+                    if (pickRightBtn) {
+                        pickRightBtn.textContent = '자동 진출 확인';
+                    }
+                }
+            }
+
+            function selectWinner(side) {
+                if (state.isTransitioning) return;
+                const left = state.bracket[state.matchIndex * 2];
+                const right = state.bracket[state.matchIndex * 2 + 1] || null;
+                if (!left) return;
+
+                if (!right && side === 'right') {
+                    side = 'left';
+                }
+
+                state.isTransitioning = true;
+                const winner = side === 'left' ? left : right;
+                const loser = side === 'left' ? right : left;
+
+                state.history.push({
+                    bracket: state.bracket.slice(),
+                    nextRound: state.nextRound.slice(),
+                    matchIndex: state.matchIndex,
+                    roundSize: state.roundSize
+                });
+
+                const cardLeft = document.getElementById('cardLeft');
+                const cardRight = document.getElementById('cardRight');
+                if (side === 'left') {
+                    cardLeft.classList.add('selected-winner');
+                    cardRight.classList.add('loser-dimmed');
+                } else {
+                    cardRight.classList.add('selected-winner');
+                    cardLeft.classList.add('loser-dimmed');
+                }
+
+                // 통계 업데이트 (부전승은 승수 미가산)
+                state.stats[winner.id] = state.stats[winner.id] || { wins: 0, championships: 0 };
+                if (loser) {
+                    state.stats[winner.id].wins += 1;
+                    state.stats[loser.id] = state.stats[loser.id] || { wins: 0, championships: 0 };
+                }
+                saveJson(STORAGE_KEYS.stats, state.stats);
+
+                state.nextRound.push(winner);
+
+                // 2초 후 다음 매치 또는 우승 화면 전환
+                state.transitionTimer = setTimeout(() => {
+                    state.matchIndex += 1;
+                    if (state.matchIndex * 2 < state.bracket.length) {
+                        state.isTransitioning = false;
+                        renderMatch();
+                    } else if (state.nextRound.length === 1) {
+                        const champ = state.nextRound[0];
+                        state.stats[champ.id] = state.stats[champ.id] || { wins: 0, championships: 0 };
+                        state.stats[champ.id].championships = (state.stats[champ.id].championships || 0) + 1;
+                        saveJson(STORAGE_KEYS.stats, state.stats);
+                        syncCloudRoom('push');
+                        state.isTransitioning = false;
+                        showVictoryScreen(champ);
+                    } else {
+                        state.bracket = shuffleRoundAdvancers(state.nextRound);
+                        state.roundSize = state.bracket.length;
+                        state.nextRound = [];
+                        state.matchIndex = 0;
+                        state.isTransitioning = false;
+                        renderMatch();
+                    }
+                }, 2000);
+            }
+
+            function undoMatch() {
+                if (state.isTransitioning || state.history.length === 0) {
+                    showToast('되돌릴 이전 선택이 없습니다.');
+                    return;
+                }
+                const prev = state.history.pop();
+                state.bracket = prev.bracket;
+                state.nextRound = prev.nextRound;
+                state.matchIndex = prev.matchIndex;
+                state.roundSize = prev.roundSize;
+                renderMatch();
+            }
+
+            function showVictoryScreen(winner) {
+                state.lastWinner = winner;
+                document.getElementById('winnerName').textContent = winner.name;
+                document.getElementById('winnerDesc').textContent = winner.desc || '축하합니다!';
+                renderMedia(document.getElementById('winnerMedia'), resolveCandidateUrl(winner, 2), winner.name);
+                renderReviews();
+                showView('victoryView');
+            }
+
+            // 한줄평 렌더링 및 등록
+            function renderReviews() {
+                const listEl = document.getElementById('reviewList');
+                const badgeEl = document.getElementById('reviewCountBadge');
+                if (!listEl || !badgeEl) return;
+
+                const reviews = Array.isArray(state.reviews) ? state.reviews : [];
+                badgeEl.textContent = `${reviews.length}개`;
+
+                if (reviews.length === 0) {
+                    listEl.innerHTML = '<div class="text-sm text-neutral-500 bg-neutral-50 p-3 rounded-lg border border-black/20">아직 등록된 한줄평이 없습니다. 첫 번째 소감을 남겨보세요!</div>';
+                    return;
+                }
+
+                listEl.innerHTML = reviews.map((rev) => `
+                    <div class="p-3 rounded-xl bg-amber-50 border-2 border-black flex items-start justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2 text-xs">
+                                <span class="font-black">${escapeHtml(rev.nickname || '익명')}</span>
+                                ${rev.winnerName ? `<span class="px-2 py-0.5 rounded bg-yellow-300 border border-black font-bold">우승: ${escapeHtml(rev.winnerName)}</span>` : ''}
+                                <span class="text-neutral-500">${escapeHtml(rev.createdAt || '')}</span>
+                            </div>
+                            <p class="text-sm font-medium text-neutral-900">${escapeHtml(rev.text)}</p>
+                        </div>
+                        ${state.isAdmin ? `<button type="button" data-delete-review="${escapeHtml(rev.id)}" class="px-2 py-1 rounded bg-rose-200 border border-black text-xs font-black">삭제</button>` : ''}
+                    </div>
+                `).join('');
+            }
+
+            function handleReviewSubmit(e) {
+                e.preventDefault();
+                const nickInput = document.getElementById('reviewNicknameInput');
+                const textInput = document.getElementById('reviewTextInput');
+                const text = (textInput.value || '').trim();
+                if (!text) return;
+
+                const item = {
+                    id: 'rev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    nickname: (nickInput.value || '').trim() || '익명',
+                    text,
+                    winnerName: state.lastWinner ? state.lastWinner.name : '',
+                    createdAt: new Date().toLocaleString('ko-KR', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+                };
+
+                state.reviews.unshift(item);
+                saveJson(STORAGE_KEYS.reviews, state.reviews);
+                textInput.value = '';
+                renderReviews();
+                syncCloudRoom('push');
+                showToast('한줄평이 등록되었습니다.');
+            }
+
+            function renderRanking() {
+                const listEl = document.getElementById('rankingList');
+                const rows = state.candidates.map((c) => {
+                    const s = state.stats[c.id] || { wins: 0, championships: 0 };
+                    return { ...c, wins: s.wins || 0, championships: s.championships || 0 };
+                }).sort((a, b) => (b.championships - a.championships) || (b.wins - a.wins));
+
+                listEl.innerHTML = rows.map((row, idx) => `
+                    <div class="flex items-center justify-between gap-3 p-3 rounded-xl border-2 border-black bg-white">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-amber-300 border-2 border-black flex items-center justify-center font-black text-sm">${idx + 1}</span>
+                            <div>
+                                <div class="font-black">${escapeHtml(row.name)}</div>
+                                <div class="text-xs text-neutral-500">${escapeHtml(row.desc || '')}</div>
+                            </div>
+                        </div>
+                        <div class="text-right text-xs sm:text-sm font-black">
+                            <span class="px-2 py-1 rounded bg-yellow-200 border border-black mr-1">우승 ${row.championships}</span>
+                            <span class="px-2 py-1 rounded bg-orange-100 border border-black">승리 ${row.wins}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            function renderAdminCandidateList() {
+                const listEl = document.getElementById('adminCandidateList');
+                listEl.innerHTML = state.candidates.map((c) => {
+                    const badges = [c.url8 ? '<span class="px-2 py-0.5 rounded bg-sky-200 border border-black text-xs font-bold">8강 URL</span>' : ''].filter(Boolean).join(' ');
+                    return `
+                        <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border-2 border-black bg-white">
+                            <div>
+                                <div class="font-black flex items-center gap-2">${escapeHtml(c.name)} ${badges}</div>
+                                <div class="text-xs text-neutral-500 break-all">${escapeHtml(c.url)}</div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button type="button" data-edit-cand="${escapeHtml(c.id)}" class="brutal-btn bg-amber-200 px-3 py-1 text-xs">수정</button>
+                                <button type="button" data-del-cand="${escapeHtml(c.id)}" class="brutal-btn bg-rose-200 px-3 py-1 text-xs">삭제</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function updateCandidateBadge() {
+                const el = document.getElementById('candidateCountBadge');
+                if (el) el.textContent = `후보 ${state.candidates.length}명`;
+            }
+
+            // 후보 수에 맞춰 선택 가능한 강수 목록 동기화 (2의 거듭제곱 제한 해제)
+            function getAvailableRoundOptions() {
+                const count = state.candidates.length;
+                if (count < 2) return [2];
+                const baseSizes = [2, 4, 8, 16, 32, 64, 100, 128];
+                const opts = baseSizes.filter((n) => n <= count);
+                if (!opts.includes(count)) {
+                    opts.push(count);
+                }
+                opts.sort((a, b) => a - b);
+                return opts;
+            }
+
+            function formatRoundLabel(size) {
+                return size === 2 ? '결승전 (2강)' : `${size}강`;
+            }
+
+            const SLOT_ITEM_HEIGHT = 62;
+
+            function updateSlotSelectionUi() {
+                const reel = document.getElementById('slotReel');
+                const labelEl = document.getElementById('slotStartLabel');
+                const hintEl = document.getElementById('slotHintText');
+                const options = state.slotOptions;
+                const safeIndex = Math.max(0, Math.min(state.slotIndex, options.length - 1));
+                state.slotIndex = safeIndex;
+
+                if (reel) {
+                    reel.querySelectorAll('.slot-item').forEach((item, idx) => {
+                        item.classList.toggle('is-selected', idx === safeIndex);
+                    });
+                }
+
+                const currentSize = options[safeIndex];
+                if (labelEl) {
+                    labelEl.textContent = currentSize === 2 ? '결승전 시작' : `${currentSize}강 시작`;
+                }
+                if (hintEl) {
+                    const maxSize = options[options.length - 1];
+                    hintEl.textContent = `최대 ${maxSize}강 (부전승 지원)`;
+                }
+            }
+
+            function renderSlotReel(animate = false) {
+                const reel = document.getElementById('slotReel');
+                const slotWindow = document.getElementById('slotWindow');
+                if (!reel || !slotWindow) return;
+
+                const options = state.slotOptions;
+                const safeIndex = Math.max(0, Math.min(state.slotIndex, options.length - 1));
+                state.slotIndex = safeIndex;
+
+                reel.innerHTML = options.map((size, idx) => `
+                    <div class="slot-item ${idx === safeIndex ? 'is-selected' : ''}" data-slot-index="${idx}">${formatRoundLabel(size)}</div>
+                `).join('');
+
+                const targetScrollTop = safeIndex * SLOT_ITEM_HEIGHT;
+                slotWindow.scrollTo({
+                    top: targetScrollTop,
+                    behavior: animate ? 'smooth' : 'auto'
+                });
+                updateSlotSelectionUi();
+            }
+
+            function syncSlotOptionsWithCandidates() {
+                const prevSelected = state.slotOptions[state.slotIndex] || 8;
+                const available = getAvailableRoundOptions();
+                state.slotOptions = available;
+
+                const exactIdx = available.indexOf(prevSelected);
+                if (exactIdx !== -1) {
+                    state.slotIndex = exactIdx;
+                } else {
+                    // 이전 선택값과 가장 가까운(이하 우선) 강수로 보정
+                    let bestIdx = available.length - 1;
+                    for (let i = 0; i < available.length; i++) {
+                        if (available[i] <= prevSelected) bestIdx = i;
+                    }
+                    state.slotIndex = bestIdx;
+                }
+                renderSlotReel(false);
+            }
+
+            function snapSlotToNearest(smooth = true) {
+                const slotWindow = document.getElementById('slotWindow');
+                if (!slotWindow || !state.slotOptions.length) return;
+                const rawIdx = Math.round(slotWindow.scrollTop / SLOT_ITEM_HEIGHT);
+                const clampedIdx = Math.max(0, Math.min(rawIdx, state.slotOptions.length - 1));
+                state.slotIndex = clampedIdx;
+                slotWindow.scrollTo({
+                    top: clampedIdx * SLOT_ITEM_HEIGHT,
+                    behavior: smooth ? 'smooth' : 'auto'
+                });
+                updateSlotSelectionUi();
+            }
+
+            function bindSlotDragEvents() {
+                const slotWindow = document.getElementById('slotWindow');
+                if (!slotWindow) return;
+
+                slotWindow.addEventListener('pointerdown', (e) => {
+                    if (state.slotSpinning) return;
+                    state.slotDragging = true;
+                    state.slotDragStartY = e.clientY;
+                    state.slotDragStartScrollTop = slotWindow.scrollTop;
+                    slotWindow.classList.add('dragging');
+                    slotWindow.setPointerCapture(e.pointerId);
+                });
+
+                slotWindow.addEventListener('pointermove', (e) => {
+                    if (!state.slotDragging) return;
+                    const deltaY = e.clientY - state.slotDragStartY;
+                    slotWindow.scrollTop = state.slotDragStartScrollTop - deltaY;
+                });
+
+                const endDrag = () => {
+                    if (!state.slotDragging) return;
+                    state.slotDragging = false;
+                    slotWindow.classList.remove('dragging');
+                    snapSlotToNearest(true);
+                };
+
+                slotWindow.addEventListener('pointerup', endDrag);
+                slotWindow.addEventListener('pointercancel', endDrag);
+
+                // 마우스 휠로도 한 칸씩 이동 및 스냅
+                slotWindow.addEventListener('wheel', (e) => {
+                    if (state.slotSpinning) return;
+                    e.preventDefault();
+                    const dir = e.deltaY > 0 ? 1 : -1;
+                    const nextIdx = Math.max(0, Math.min(state.slotIndex + dir, state.slotOptions.length - 1));
+                    state.slotIndex = nextIdx;
+                    slotWindow.scrollTo({
+                        top: nextIdx * SLOT_ITEM_HEIGHT,
+                        behavior: 'smooth'
+                    });
+                    updateSlotSelectionUi();
+                }, { passive: false });
+
+                // 항목 클릭 시 해당 n강으로 스냅
+                slotWindow.addEventListener('click', (e) => {
+                    const item = e.target.closest('[data-slot-index]');
+                    if (!item || state.slotDragging) return;
+                    const idx = Number(item.dataset.slotIndex);
+                    if (Number.isNaN(idx)) return;
+                    state.slotIndex = Math.max(0, Math.min(idx, state.slotOptions.length - 1));
+                    slotWindow.scrollTo({
+                        top: state.slotIndex * SLOT_ITEM_HEIGHT,
+                        behavior: 'smooth'
+                    });
+                    updateSlotSelectionUi();
+                });
+
+                slotWindow.addEventListener('scroll', () => {
+                    if (state.slotSpinning) return;
+                    const rawIdx = Math.round(slotWindow.scrollTop / SLOT_ITEM_HEIGHT);
+                    state.slotIndex = Math.max(0, Math.min(rawIdx, state.slotOptions.length - 1));
+                    updateSlotSelectionUi();
+
+                    if (!state.slotDragging) {
+                        clearTimeout(state.slotScrollTimer);
+                        state.slotScrollTimer = setTimeout(() => {
+                            snapSlotToNearest(true);
+                        }, 110);
+                    }
+                }, { passive: true });
+            }
+
+            // 클라우드 동기화 (Firebase Realtime Database REST)
+            async function syncCloudRoom(mode) {
+                const cfg = normalizeCloudConfig(state.cloud);
+                const dbUrl = cfg.dbUrl.replace(/\/+$/, '');
+                const roomId = cfg.roomId.replace(/[^\w-]/g, '') || DEFAULT_CLOUD_CONFIG.roomId;
+                if (!dbUrl) return;
+
+                const endpoint = `${dbUrl}/rooms/${roomId}.json`;
+                try {
+                    if (mode === 'push') {
+                        await fetch(endpoint, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                candidates: state.candidates,
+                                stats: state.stats,
+                                reviews: state.reviews,
+                                updatedAt: Date.now()
+                            })
+                        });
+                    } else {
+                        const res = await fetch(endpoint);
+                        if (!res.ok) return;
+                        const data = await res.json();
+                        if (data && typeof data === 'object') {
+                            if (Array.isArray(data.candidates) && data.candidates.length >= 2) {
+                                state.candidates = data.candidates;
+                                saveJson(STORAGE_KEYS.candidates, state.candidates);
+                                updateCandidateBadge();
+                                syncSlotOptionsWithCandidates();
+                                if (state.isAdmin) {
+                                    renderAdminCandidateList();
+                                }
+                            }
+                            if (data.stats) {
+                                state.stats = data.stats;
+                                saveJson(STORAGE_KEYS.stats, state.stats);
+                            }
+                            if (Array.isArray(data.reviews)) {
+                                state.reviews = data.reviews;
+                                saveJson(STORAGE_KEYS.reviews, state.reviews);
+                                renderReviews();
+                            }
+                        }
+                    }
+                } catch (_) {}
+            }
+
+            function startCloudPolling() {
+                state.cloud = normalizeCloudConfig(state.cloud);
+                clearInterval(state.pollTimer);
+                syncCloudRoom('pull');
+                state.pollTimer = setInterval(() => syncCloudRoom('pull'), 8000);
+            }
+
+            function bindEvents() {
+                const on = (id, event, handler) => {
+                    const el = document.getElementById(id);
+                    if (el) el.addEventListener(event, handler);
+                };
+
+                on('brandHomeBtn', 'click', () => showView('homeView'));
+                on('quitToHomeBtn', 'click', () => {
+                    clearTimeout(state.transitionTimer);
+                    state.isTransitioning = false;
+                    showView('homeView');
+                });
+
+                document.querySelectorAll('[data-start-round]').forEach((btn) => {
+                    btn.addEventListener('click', () => openNoticeModal(Number(btn.dataset.startRound)));
+                });
+
+                bindSlotDragEvents();
+                on('slotStartBtn', 'click', () => {
+                    const selected = state.slotOptions[state.slotIndex] || 8;
+                    openNoticeModal(selected);
+                });
+
+                on('cancelNoticeBtn', 'click', () => {
+                    state.pendingRoundSize = null;
+                    closeNoticeModal();
+                });
+
+                on('confirmNoticeBtn', 'click', () => {
+                    const targetSize = state.pendingRoundSize;
+                    state.pendingRoundSize = null;
+                    closeNoticeModal();
+                    startTournament(targetSize);
+                });
+
+                on('cardLeft', 'click', () => selectWinner('left'));
+                on('pickLeftBtn', 'click', (e) => { e.stopPropagation(); selectWinner('left'); });
+                on('cardRight', 'click', () => selectWinner('right'));
+                on('pickRightBtn', 'click', (e) => { e.stopPropagation(); selectWinner('right'); });
+                on('undoMatchBtn', 'click', undoMatch);
+
+                on('replayBtn', 'click', () => startTournament(state.roundSize || 8));
+                on('victoryRankingBtn', 'click', () => { renderRanking(); showView('rankingView'); });
+                on('openRankingBtn', 'click', () => { renderRanking(); showView('rankingView'); });
+                on('closeRankingBtn', 'click', () => showView('homeView'));
+
+                on('reviewForm', 'submit', handleReviewSubmit);
+                on('reviewList', 'click', (e) => {
+                    const btn = e.target.closest('[data-delete-review]');
+                    if (!btn || !state.isAdmin) return;
+                    const id = btn.dataset.deleteReview;
+                    state.reviews = state.reviews.filter((r) => r.id !== id);
+                    saveJson(STORAGE_KEYS.reviews, state.reviews);
+                    renderReviews();
+                    syncCloudRoom('push');
+                });
+
+                // 제작자 모드 인증
+                const modal = document.getElementById('adminAuthModal');
+                on('openAdminBtn', 'click', () => {
+                    if (state.isAdmin) {
+                        renderAdminCandidateList();
+                        showView('adminView');
+                        return;
+                    }
+                    const input = document.getElementById('adminPasscodeInput');
+                    if (input) input.value = '';
+                    if (modal) {
+                        modal.classList.remove('hidden');
+                        modal.classList.add('flex');
+                    }
+                });
+                on('cancelAdminAuthBtn', 'click', () => {
+                    if (modal) {
+                        modal.classList.add('hidden');
+                        modal.classList.remove('flex');
+                    }
+                });
+                on('confirmAdminAuthBtn', 'click', () => {
+                    const input = document.getElementById('adminPasscodeInput');
+                    const code = (input ? input.value : '').trim();
+                    if (code !== ADMIN_PASSCODE) {
+                        showToast('비밀키가 일치하지 않습니다.');
+                        return;
+                    }
+                    state.isAdmin = true;
+                    if (modal) {
+                        modal.classList.add('hidden');
+                        modal.classList.remove('flex');
+                    }
+                    renderAdminCandidateList();
+                    showView('adminView');
+                    showToast('제작자 모드로 전환되었습니다.');
+                });
+                on('closeAdminBtn', 'click', () => showView('homeView'));
+
+                // 후보 저장/수정/삭제
+                on('candidateForm', 'submit', (e) => {
+                    e.preventDefault();
+                    const editId = document.getElementById('editCandidateId').value;
+                    const name = document.getElementById('candNameInput').value.trim();
+                    const url = document.getElementById('candUrlInput').value.trim();
+                    const url8 = document.getElementById('candUrl8Input').value.trim();
+                    const desc = document.getElementById('candDescInput').value.trim();
+                    if (!name || !url) return;
+
+                    if (editId) {
+                        state.candidates = state.candidates.map((c) => c.id === editId ? { ...c, name, url, url8, desc } : c);
+                        showToast('후보가 수정되었습니다.');
+                    } else {
+                        state.candidates.push({ id: 'c_' + Date.now(), name, url, url8, desc });
+                        showToast('새 후보가 추가되었습니다.');
+                    }
+                    saveJson(STORAGE_KEYS.candidates, state.candidates);
+                    updateCandidateBadge();
+                    syncSlotOptionsWithCandidates();
+                    renderAdminCandidateList();
+                    syncCloudRoom('push');
+                    e.target.reset();
+                    document.getElementById('editCandidateId').value = '';
+                    document.getElementById('cancelEditBtn').classList.add('hidden');
+                });
+
+                on('cancelEditBtn', 'click', () => {
+                    document.getElementById('candidateForm').reset();
+                    document.getElementById('editCandidateId').value = '';
+                    document.getElementById('cancelEditBtn').classList.add('hidden');
+                });
+
+                on('adminCandidateList', 'click', (e) => {
+                    const editBtn = e.target.closest('[data-edit-cand]');
+                    if (editBtn) {
+                        const cand = state.candidates.find((c) => c.id === editBtn.dataset.editCand);
+                        if (!cand) return;
+                        document.getElementById('editCandidateId').value = cand.id;
+                        document.getElementById('candNameInput').value = cand.name;
+                        document.getElementById('candUrlInput').value = cand.url;
+                        document.getElementById('candUrl8Input').value = cand.url8 || '';
+                        document.getElementById('candDescInput').value = cand.desc || '';
+                        document.getElementById('cancelEditBtn').classList.remove('hidden');
+                        return;
+                    }
+                    const delBtn = e.target.closest('[data-del-cand]');
+                    if (delBtn) {
+                        state.candidates = state.candidates.filter((c) => c.id !== delBtn.dataset.delCand);
+                        saveJson(STORAGE_KEYS.candidates, state.candidates);
+                        updateCandidateBadge();
+                        syncSlotOptionsWithCandidates();
+                        renderAdminCandidateList();
+                        syncCloudRoom('push');
+                        showToast('후보가 삭제되었습니다.');
+                    }
+                });
+
+                on('resetDemoDataBtn', 'click', () => {
+                    state.candidates = structuredClone(DEFAULT_CANDIDATES);
+                    saveJson(STORAGE_KEYS.candidates, state.candidates);
+                    updateCandidateBadge();
+                    syncSlotOptionsWithCandidates();
+                    renderAdminCandidateList();
+                    syncCloudRoom('push');
+                    showToast('샘플 후보로 초기화되었습니다.');
+                });
+            }
+
+            // 전역 에러 가드
+            window.addEventListener('error', function (event) {
+                try {
+                    if (event && event.message) {
+                        showToast('오류가 발생했습니다: ' + event.message);
+                    }
+                } catch (_) {}
+            });
+
+            document.addEventListener('DOMContentLoaded', function () {
+                bindEvents();
+                updateCandidateBadge();
+                syncSlotOptionsWithCandidates();
+                renderReviews();
+                startCloudPolling();
+            });
+        })();
+    </script>
+</body>
+</html>
